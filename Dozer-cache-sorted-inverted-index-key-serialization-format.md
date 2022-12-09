@@ -15,6 +15,8 @@ We don't need to encode sort direction because it's encoded in the lmdb database
 - field sort direction, 1 byte.
 - field, same as single field key.
 
+Reference: `get_secondary_index`.
+
 The field total length value is the sum of field total length segment, field sort direction segment and field segment, so its value is at least 10.
 
 We choose not to encode total number of fields, so when serializing a prefix slice of multiple fields, the serialization of the slice is exactly a prefix of the serialization of all fields.
