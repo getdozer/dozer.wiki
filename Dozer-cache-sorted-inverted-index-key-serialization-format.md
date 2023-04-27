@@ -5,9 +5,7 @@
 - field type, 1 byte.
 - field data, variable length.
 
-Reference: `Field::to_bytes`.
-
-We don't need to encode sort direction because it's encoded in the lmdb database compare function.
+Reference: `Field::encode`.
 
 ## Multiple Fields Key
 
