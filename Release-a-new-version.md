@@ -8,6 +8,6 @@
 
 3. Wait for https://github.com/getdozer/dozer/actions/workflows/release.yaml action run.
 
-4. Go to https://github.com/getdozer/homebrew-dozer, run `python update.py`, double check the update formula, and `git push`.
+4. Go to https://github.com/getdozer/homebrew-dozer, run `python update.py`, double check the updated formula, and `git push`.
 
 5. Trigger https://github.com/getdozer/dozer/actions/workflows/integration.yaml on above tag and input the expected version number.
