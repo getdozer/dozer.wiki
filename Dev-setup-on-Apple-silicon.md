@@ -27,3 +27,11 @@ docker run --name oracle -p 1521:1521 -p 5500:5500 -e ORACLE_PWD=123 -e ENABLE_A
 
 Download Basic Package (DMG), SQL*Plus Package (DMG) and 
 Tools Package (DMG) from https://www.oracle.com/database/technologies/instant-client/macos-intel-x86-downloads.html and run using [Rosetta](https://support.apple.com/en-us/HT211861).
+
+# Dozer
+
+Install [Dev Containers](vscode:extension/ms-vscode-remote.remote-containers) extension in VSCode. In Command Palette, select Dev Containers: Open Folder in Container, and open the dozer repository.
+The container is set to use 32GB memory and 10 CPUs. If that's more than your available resources, adjust accordingly.
+
+## Oracle client
+Download from https://www.oracle.com/database/technologies/instant-client/linux-arm-aarch64-downloads.html.
