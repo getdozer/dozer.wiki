@@ -28,6 +28,47 @@ docker run --name oracle -p 1521:1521 -p 5500:5500 -e ORACLE_PWD=123 -e ENABLE_A
 Download Basic Package (DMG), SQL*Plus Package (DMG) and 
 Tools Package (DMG) from https://www.oracle.com/database/technologies/instant-client/macos-intel-x86-downloads.html and run using [Rosetta](https://support.apple.com/en-us/HT211861).
 
+## User
+
+The user used for replication must have certain permissions. The user name must start with `C##`. Following command uses `C##DOZER`.
+
+Log in to CDB using sqlplus. `123` is the `ORACLE_PWD` env var set in `docker run`.
+
+```bash
+sqlplus sys/123@//localhost:1521/ORCLCDB as sysdba
+```
+
+Create user and grant some permissions.
+
+```sql
+ALTER DATABASE ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+CREATE USER C##DOZER IDENTIFIED BY 123;
+ALTER USER C##DOZER SET CONTAINER_DATA=ALL CONTAINER=CURRENT;
+GRANT CREATE SESSION TO C##DOZER;
+GRANT SELECT ON SYS.V_$LOG TO C##DOZER;
+GRANT SELECT ON SYS.V_$LOGFILE TO C##DOZER;
+GRANT SELECT ON SYS.V_$ARCHIVED_LOG TO C##DOZER;
+GRANT SELECT ON SYS.V_$LOGMNR_CONTENTS TO C##DOZER;
+GRANT LOGMINING TO C##DOZER;
+GRANT EXECUTE ON DBMS_LOGMNR TO C##DOZER;
+```
+
+Log in to PDB.
+
+```bash
+sqlplus sys/123@//localhost:1521/ORCLPDB1 as sysdba
+```
+Grant more permissions.
+
+```sql
+GRANT CREATE TYPE TO C##DOZER;
+GRANT SELECT ON SYS.ALL_TABLES to C##DOZER;
+GRANT SELECT ON SYS.ALL_TAB_COLUMNS TO C##DOZER;
+GRANT SELECT ON SYS.ALL_CONSTRAINTS TO C##DOZER;
+GRANT SELECT ON SYS.ALL_CONS_COLUMNS TO C##DOZER;
+GRANT EXECUTE ON SYS.DBMS_FLASHBACK TO C##DOZER;
+```
+
 # Dozer
 
 Install [Dev Containers](vscode:extension/ms-vscode-remote.remote-containers) extension in VSCode. In Command Palette, select Dev Containers: Open Folder in Container, and open the dozer repository.
