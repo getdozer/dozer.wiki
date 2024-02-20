@@ -74,6 +74,41 @@ GRANT EXECUTE ON SYS.DBMS_FLASHBACK TO C##DOZER;
 Install [Dev Containers](vscode:extension/ms-vscode-remote.remote-containers) extension in VSCode. In Command Palette, select Dev Containers: Open Folder in Container, and open the dozer repository.
 The container is set to use 32GB memory and 10 CPUs. If that's more than your available resources, adjust accordingly.
 
+Install dependencies:
+
+```bash
+sudo apt update
+sudo apt install -y cmake protobuf-compiler clang
+```
+
+## Use mold linker (Optional)
+
+This container's default linker is painfully slow. To use mold linker, first build and install it:
+
+```bash
+git clone https://github.com/rui314/mold.git
+mkdir mold/build
+cd mold/build
+git checkout v2.4.0
+../install-build-deps.sh
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=c++ ..
+cmake --build . -j $(nproc)
+sudo cmake --build . --target install
+```
+
+Then add following to `.cargo/config.toml`.
+
+```toml
+
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
+[target.aarch64-unknown-linux-gnu]
+linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+```
+
 ## Oracle client
 
 Download from https://www.oracle.com/database/technologies/instant-client/linux-arm-aarch64-downloads.html.
