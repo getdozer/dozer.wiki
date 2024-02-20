@@ -1,3 +1,7 @@
+# Docker
+
+In Docker Desktop, go to Settings -> Resources, set all resource allocation to max.
+
 # Oracle
 
 Download Oracle Database 19c for LINUX ARM (aarch64) from https://www.oracle.com/database/technologies/oracle-database-software-downloads.html. Say the downloaded file is at `~/Downloads/LINUX.ARM64_1919000_db_home.zip`.
