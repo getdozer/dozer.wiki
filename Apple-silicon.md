@@ -1,0 +1,18 @@
+# Oracle
+
+Download Oracle Database 19c for LINUX ARM (aarch64) from https://www.oracle.com/database/technologies/oracle-database-software-downloads.html. Say the downloaded file is at `~/Downloads/LINUX.ARM64_1919000_db_home.zip`.
+
+```bash
+git clone https://github.com/oracle/docker-images.git oracle-docker-images
+cd oracle-docker-images/OracleDatabase/SingleInstance/dockerfiles/
+mv ~/Downloads/LINUX.ARM64_1919000_db_home.zip 19.3.0/
+./buildContainerImage.sh -v 19.3.0 -e
+```
+
+The built image name should be `oracle/database:19.3.0-ee`.
+
+Now you can run Oracle database using Docker:
+
+```bash
+docker run --name oracle -p 1521:1521 -p 5500:5500 -e ORACLE_PWD=123 -e ENABLE_ARCHIVELOG=true -v ./data:/opt/oracle/oradata oracle/database:19.3.0-ee
+```
