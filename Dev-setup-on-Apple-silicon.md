@@ -34,4 +34,5 @@ Install [Dev Containers](vscode:extension/ms-vscode-remote.remote-containers) ex
 The container is set to use 32GB memory and 10 CPUs. If that's more than your available resources, adjust accordingly.
 
 ## Oracle client
+
 Download from https://www.oracle.com/database/technologies/instant-client/linux-arm-aarch64-downloads.html.
