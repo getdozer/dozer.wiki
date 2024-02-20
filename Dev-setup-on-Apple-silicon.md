@@ -74,7 +74,7 @@ GRANT EXECUTE ON SYS.DBMS_FLASHBACK TO C##DOZER;
 Install [Dev Containers](vscode:extension/ms-vscode-remote.remote-containers) extension in VSCode. In Command Palette, select Dev Containers: Open Folder in Container, and open the dozer repository.
 The container is set to use 32GB memory and 10 CPUs. If that's more than your available resources, adjust accordingly.
 
-Install dependencies:
+Install dependencies.
 
 ```bash
 sudo apt update
@@ -99,11 +99,6 @@ sudo cmake --build . --target install
 Then add following to `.cargo/config.toml`.
 
 ```toml
-
-[target.x86_64-unknown-linux-gnu]
-linker = "clang"
-rustflags = ["-C", "link-arg=-fuse-ld=mold"]
-
 [target.aarch64-unknown-linux-gnu]
 linker = "clang"
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
