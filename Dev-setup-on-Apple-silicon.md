@@ -81,6 +81,18 @@ sudo apt update
 sudo apt install -y cmake protobuf-compiler clang libaio1
 ```
 
+## Install Oracle client library
+
+
+## Oracle client
+
+```bash
+wget https://download.oracle.com/otn_software/linux/instantclient/instantclient-basic-linux-arm64.zip
+unzip instantclient-basic-linux-arm64
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(pwd)/instantclient_19_22
+sudo ldconfig
+```
+
 ## Use mold linker (Optional)
 
 This container's default linker is painfully slow. To use mold linker, first build and install it:
@@ -103,7 +115,3 @@ Then add following to `.cargo/config.toml`.
 linker = "clang"
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 ```
-
-## Oracle client
-
-Download from https://www.oracle.com/database/technologies/instant-client/linux-arm-aarch64-downloads.html.
