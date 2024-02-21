@@ -83,9 +83,6 @@ sudo apt install -y cmake protobuf-compiler clang libaio1
 
 ## Install Oracle client library
 
-
-## Oracle client
-
 ```bash
 wget https://download.oracle.com/otn_software/linux/instantclient/instantclient-basic-linux-arm64.zip
 unzip instantclient-basic-linux-arm64
