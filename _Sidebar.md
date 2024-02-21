@@ -1,3 +1,3 @@
-# Following pages are outdated:
+Outdated pages
 
-- [Data Stream Replication](https://github.com/getdozer/dozer/wiki/Data-Stream-Replication)
+[Data Stream Replication](https://github.com/getdozer/dozer/wiki/Data-Stream-Replication)
