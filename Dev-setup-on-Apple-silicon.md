@@ -78,7 +78,7 @@ Install dependencies.
 
 ```bash
 sudo apt update
-sudo apt install -y cmake protobuf-compiler clang
+sudo apt install -y cmake protobuf-compiler clang libaio1
 ```
 
 ## Use mold linker (Optional)
