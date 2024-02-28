@@ -1,8 +1,6 @@
 1. Update version numbers in following files:
 
 - `dozer-cli/Cargo.toml`
-- `dozer-log-js/package.json`
-- `dozer-log-python/Cargo.toml`
 
 2. Go to https://github.com/getdozer/dozer/releases/new, create a new tag that starts with `v`, like `v0.3.0`. Fill arbitrary things for the release notes, they'll be overwritten. Create the release.
 
